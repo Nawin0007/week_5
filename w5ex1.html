@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiment 1 - Student Timetable</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { padding: 1.5rem; background:#f8f9fa; }
+    .slot { min-height:100px; display:flex; flex-direction:column; justify-content:space-between; padding:0.8rem; border-radius:.5rem; }
+    .subject-logo { width:36px; height:36px; object-fit:cover; border-radius:6px; }
+    .top-row { display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
+    .subject-name { font-weight:600; font-size:.95rem; }
+    .small-meta { font-size:.8rem; color:#555; }
+    .analysis { margin-top:1rem; font-size:.95rem; }
+  </style>
+</head>
+<body>
+  <!-- Toggle between .container and .container-fluid to compare -->
+  <div class="container"> <!-- change to container-fluid to test effect -->
+    <h2>Student Timetable (Morning)</h2>
+    <p class="text-muted">Grid built with Bootstrap rows/cols. Each cell has subject info + Details button + .img-fluid logo.</p>
+
+    <!-- Week header -->
+    <div class="row gx-2 text-center mb-2">
+      <div class="col fw-bold">Time</div>
+      <div class="col fw-bold">Mon</div>
+      <div class="col fw-bold">Tue</div>
+      <div class="col fw-bold">Wed</div>
+      <div class="col fw-bold">Thu</div>
+      <div class="col fw-bold">Fri</div>
+    </div>
+
+    <!-- Example row -->
+    <div class="row gx-2 align-items-stretch mb-2">
+      <div class="col-2 small-meta text-center">9:00 - 10:00</div>
+
+      <!-- Monday -->
+      <div class="col">
+        <div class="slot bg-white shadow-sm">
+          <div class="top-row">
+            <img src="https://via.placeholder.com/36" alt="logo" class="img-fluid subject-logo">
+            <div class="ms-2">
+              <div class="subject-name">Mathematics</div>
+              <div class="small-meta">Room 101</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <small class="text-muted">Prof. A</small>
+            <button class="btn btn-sm btn-primary" onclick="showDetails('Mathematics','Prof. A','Room 101')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tue -->
+      <div class="col">
+        <div class="slot bg-white shadow-sm">
+          <div class="top-row">
+            <img src="https://via.placeholder.com/36/007bff/ffffff?text=CS" alt="logo" class="img-fluid subject-logo">
+            <div class="ms-2">
+              <div class="subject-name">Computer Sci.</div>
+              <div class="small-meta">Lab 2</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <small class="text-muted">Prof. B</small>
+            <button class="btn btn-sm btn-primary" onclick="showDetails('Computer Science','Prof. B','Lab 2')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wed -->
+      <div class="col">
+        <div class="slot bg-white shadow-sm">
+          <div class="top-row">
+            <img src="https://via.placeholder.com/36/28a745/ffffff?text=EN" alt="logo" class="img-fluid subject-logo">
+            <div class="ms-2">
+              <div class="subject-name">English</div>
+              <div class="small-meta">Room 202</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <small class="text-muted">Prof. C</small>
+            <button class="btn btn-sm btn-primary" onclick="showDetails('English','Prof. C','Room 202')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thu -->
+      <div class="col">
+        <div class="slot bg-white shadow-sm">
+          <div class="top-row">
+            <img src="https://via.placeholder.com/36/ffc107/000000?text=PH" alt="logo" class="img-fluid subject-logo">
+            <div class="ms-2">
+              <div class="subject-name">Physics</div>
+              <div class="small-meta">Room 103</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <small class="text-muted">Prof. D</small>
+            <button class="btn btn-sm btn-primary" onclick="showDetails('Physics','Prof. D','Room 103')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fri -->
+      <div class="col">
+        <div class="slot bg-white shadow-sm">
+          <div class="top-row">
+            <img src="https://via.placeholder.com/36/6f42c1/ffffff?text=HS" alt="logo" class="img-fluid subject-logo">
+            <div class="ms-2">
+              <div class="subject-name">History</div>
+              <div class="small-meta">Room 204</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <small class="text-muted">Prof. E</small>
+            <button class="btn btn-sm btn-primary" onclick="showDetails('History','Prof. E','Room 204')">Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal for details -->
+    <div class="modal fade" id="detailsModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="detailsTitle">Subject</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p id="detailsBody"></p>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analysis -->
+    <div class="analysis alert alert-light border">
+      <h6>Analysis: .container vs .container-fluid</h6>
+      <ul>
+        <li><strong>.container</strong> constrains page width and adds left/right padding; on large screens it centers content and prevents full-bleed layout — good for readable tables and fixed-width UIs.</li>
+        <li><strong>.container-fluid</strong> stretches to full viewport width. Use it when you want a full-bleed layout (e.g., dashboards or image-heavy pages). Here, .container keeps timetable compact; container-fluid will expand columns to the browser width, making cells wider.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function showDetails(subject, teacher, room) {
+      document.getElementById('detailsTitle').textContent = subject;
+      document.getElementById('detailsBody').innerHTML = '<strong>Instructor:</strong> ' + teacher + '<br><strong>Location:</strong> ' + room;
+      var myModal = new bootstrap.Modal(document.getElementById('detailsModal'));
+      myModal.show();
+    }
+  </script>
+</body>
+</html>
